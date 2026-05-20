@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="app-title">Algorithm Visualizer</h1>
+                <p class="app-subtitle">Interactive sorting animations — 6 algorithms</p>
+            </div>
+            <div class="header-right">
+                <div class="control-group">
+                    <label class="control-label">Algorithm</label>
+                    <select id="algorithmSelect" class="control-select">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="merge">Merge Sort</option>
+                        <option value="quick">Quick Sort</option>
+                        <option value="heap">Heap Sort</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">Size</label>
+                    <input type="range" id="sizeSlider" min="5" max="150" value="40" class="slider size-slider">
+                    <span id="sizeValue" class="slider-value">40</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Visualizer -->
+            <div class="visualizer-container">
+                <div id="visualizer" class="visualizer"></div>
+            </div>
+
+            <!-- Stats Panel -->
+            <aside class="stats-panel">
+                <h2 class="panel-header">Statistics</h2>
+                <div class="separator"></div>
+
+                <div class="stat-row">
+                    <span class="stat-key">Algorithm</span>
+                    <span id="statAlgorithm" class="stat-value">Bubble Sort</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-key">Complexity</span>
+                    <span id="statComplexity" class="stat-value">O(n²)</span>
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="stat-row">
+                    <span class="stat-key">Comparisons</span>
+                    <span id="statComparisons" class="stat-value highlight">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-key">Swaps</span>
+                    <span id="statSwaps" class="stat-value highlight">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-key">Array Accesses</span>
+                    <span id="statAccesses" class="stat-value highlight">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-key">Elapsed</span>
+                    <span id="statElapsed" class="stat-value">0 ms</span>
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="legend">
+                    <h3 class="panel-subheader">Legend</h3>
+                    <div class="legend-row"><span class="swatch" style="background:#4FC3F7"></span> Idle</div>
+                    <div class="legend-row"><span class="swatch" style="background:#FFD54F"></span> Comparing</div>
+                    <div class="legend-row"><span class="swatch" style="background:#FF7043"></span> Swapping</div>
+                    <div class="legend-row"><span class="swatch" style="background:#BA68C8"></span> Pivot / Key</div>
+                    <div class="legend-row"><span class="swatch" style="background:#66BB6A"></span> Sorted</div>
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="algo-info">
+                    <h3 class="panel-subheader">Algorithm Info</h3>
+                    <p id="algoDescription" class="algo-desc">
+                        Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.
+                    </p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Footer / Controls -->
+        <footer class="footer">
+            <div class="footer-left">
+                <button id="startBtn" class="btn btn-primary">▶ Start</button>
+                <button id="pauseBtn" class="btn" disabled>⏸ Pause</button>
+                <button id="stepBtn" class="btn">⏭ Step</button>
+                <button id="resetBtn" class="btn">↺ Reset</button>
+                <button id="shuffleBtn" class="btn">⟳ Shuffle</button>
+            </div>
+            <div class="footer-center">
+                <div class="control-group">
+                    <label class="control-label">Speed</label>
+                    <input type="range" id="speedSlider" min="1" max="100" value="50" class="slider speed-slider">
+                    <span id="speedValue" class="slider-value">50</span>
+                </div>
+            </div>
+            <div class="footer-right">
+                <span id="statusLabel" class="status-label">Ready</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="algorithms.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
